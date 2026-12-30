@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monkey Canopy</title>
+<meta name="description" content="Swing through the trees with your arms. Multiplayer VR in the browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%234f8f56'/><circle cx='8' cy='8' r='5' fill='%232b2733'/><rect x='5' y='5' width='6' height='6' rx='2' fill='%23f3dfc0'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js", "three/addons/": "./lib/addons/" } }</script>
+<script src="lib/peerjs.min.js"></script>
+<script type="module" src="game/main.js"></script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<main id="menu">
+  <h1>Monkey Canopy</h1>
+  <p>Your arms are your legs. Push off, jump and climb with up to ten players in a room.</p>
+  <fieldset>
+    <legend>Lobby</legend>
+    <label><input type="radio" name="mode" value="casual" checked> Casual</label>
+    <label><input type="radio" name="mode" value="tag"> Tag</label>
+    <button id="mic" class="second" type="button" aria-pressed="false">Turn on microphone</button>
+  </fieldset>
+  <div class="buttons">
+    <button id="vr" disabled>Loading…</button>
+    <button id="screen" class="second" disabled>Play on this screen</button>
+  </div>
+  <p id="hint" role="status"></p>
+</main>
+<div id="hud" hidden>
+  <span id="status">Not in a room</span>
+  <span class="keys">WASD walk · Space jump · click computer keys · Esc frees mouse</span>
+  <button id="mic2" aria-pressed="false">Turn on microphone</button>
+  <button id="exit">Leave</button>
+  <i id="dot"></i>
+</div>
+</body>
+</html>
